@@ -5,7 +5,8 @@ name: Build simple commit
 
 on:
   push:
-    branches: ['*']
+    # the staging branch is built by staging.yml
+    branches-ignore: [staging]
     # branches: ['master']
     tags-ignore: [ 'v*.*.*' ]
 

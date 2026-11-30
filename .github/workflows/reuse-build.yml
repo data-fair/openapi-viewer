@@ -2,6 +2,19 @@ name: Build
 
 on:
   workflow_call:
+    inputs:
+      ref:
+        description: Git ref to build (default the ref that triggered the workflow)
+        type: string
+        default: ''
+      tag:
+        description: Single image tag replacing the tags derived from the ref (e.g. staging)
+        type: string
+        default: ''
+      pull-requests:
+        description: JSON object merged into BUILD.json (baseCommit, pullRequests, excludedPullRequests of a staging build)
+        type: string
+        default: ''
 
 jobs:
   build:
@@ -9,6 +22,8 @@ jobs:
     steps:
     - name: Checkout git repository
       uses: actions/checkout@v7
+      with:
+        ref: ${{ inputs.ref }}
 
     - name: Set up Docker Buildx
       uses: docker/setup-buildx-action@v4
@@ -20,9 +35,16 @@ jobs:
         username: ${{ github.actor }}
         password: ${{ secrets.GITHUB_TOKEN }}
 
+    # BUILD.json is added in the last layer of the Dockerfile: a build whose code is unchanged
+    # (a staging branch with no pull request) only rebuilds that layer
     - name: Prepare BUILD.json
+      env:
+        VERSION: ${{ inputs.tag || github.ref_name }}
+        REPOSITORY: ${{ github.server_url }}/${{ github.repository }}
+        EXTRA: ${{ inputs.pull-requests || '{}' }}
       run: |
-        echo '{"version": "${{github.ref_name}}", "repository": "${{github.server_url}}/${{github.repository}}", "commit": "${{github.sha}}", "date": "'$(date -Is)'"}' > BUILD.json
+        jq -n --arg version "$VERSION" --arg repository "$REPOSITORY" --arg commit "$(git rev-parse HEAD)" --arg date "$(date -Is)" --argjson extra "$EXTRA" \
+          '{version: $version, repository: $repository, commit: $commit, date: $date} + $extra' > BUILD.json
         cat BUILD.json
 
     - name: Prepare docker tags for main image
@@ -31,11 +53,12 @@ jobs:
       with:
         images: ghcr.io/${{ github.repository }}
         tags: |
-          type=ref,event=branch
-          type=ref,event=pr
-          type=semver,pattern={{version}}
-          type=semver,pattern={{major}}.{{minor}}
-          type=semver,pattern={{major}}
+          type=raw,value=${{ inputs.tag }},enable=${{ inputs.tag != '' }}
+          type=ref,event=branch,enable=${{ inputs.tag == '' }}
+          type=ref,event=pr,enable=${{ inputs.tag == '' }}
+          type=semver,pattern={{version}},enable=${{ inputs.tag == '' }}
+          type=semver,pattern={{major}}.{{minor}},enable=${{ inputs.tag == '' }}
+          type=semver,pattern={{major}},enable=${{ inputs.tag == '' }}
 
     - name: Build and push main image
       id: docker_build_main

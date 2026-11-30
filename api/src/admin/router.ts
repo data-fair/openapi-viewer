@@ -1,7 +1,7 @@
 import { resolve } from 'node:path'
 import { readFile } from 'node:fs/promises'
 import { Router } from 'express'
-import { session } from '@data-fair/lib-express'
+import { session, createStatusHandler } from '@data-fair/lib-express'
 
 const router = Router()
 export default router
@@ -23,3 +23,6 @@ if (process.env.NODE_ENV === 'production') {
 router.get('/info', (req, res) => {
   res.send(info)
 })
+
+// no dependency to check: the status says the service answers
+router.get('/status', createStatusHandler(() => []))

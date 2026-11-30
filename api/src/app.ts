@@ -1,6 +1,6 @@
 import { resolve } from 'node:path'
 import express from 'express'
-import { errorHandler, createSiteMiddleware, createSpaMiddleware } from '@data-fair/lib-express'
+import { errorHandler, createSiteMiddleware, createSpaMiddleware, createPingHandler } from '@data-fair/lib-express'
 import config, { uiConfig, siteResourcesHtml } from '#config'
 import adminRouter from './admin/router.ts'
 
@@ -16,9 +16,7 @@ app.use(express.urlencoded({ extended: true }))
 app.use('/api/admin', adminRouter)
 
 // no dependency to check: answering is enough (dev readiness, container healthcheck)
-app.get('/api/ping', (req, res) => {
-  res.send('ok')
-})
+app.get('/api/ping', createPingHandler(() => []))
 
 if (config.serveUi) {
   app.use(await createSpaMiddleware(resolve(import.meta.dirname, '../../ui/dist'), uiConfig, {

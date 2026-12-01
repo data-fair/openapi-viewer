@@ -12,10 +12,10 @@
       hide-slider
     >
       <v-chip
-        density="compact"
         :color="getCodeColors(code)"
         :text="code"
         :variant="selectedCode === code ? 'flat' : 'outlined'"
+        density="compact"
         label
       />
     </v-tab>
@@ -42,12 +42,12 @@
       <template v-if="response.content && Object.keys(response.content).length">
         <v-select
           v-model="selectedContentType[code]"
+          :items="Object.keys(response.content)"
+          :readonly="Object.keys(response.content).length === 1"
           density="compact"
           hide-details="auto"
           label="Content-Type"
           variant="outlined"
-          :items="Object.keys(response.content)"
-          :readonly="Object.keys(response.content).length === 1"
         />
 
         <div
@@ -74,12 +74,12 @@
           <v-select
             v-if="response.content[selectedContentType[code]]?.examples"
             v-model="selectedExample[code][selectedContentType[code]]"
+            :items="Object.entries(response.content[selectedContentType[code]].examples!).map(([key, example]) => ({ key, title: example.summary || key }))"
+            :label="t('selectExample')"
             density="compact"
             hide-details="auto"
             item-title="title"
             item-value="key"
-            :items="Object.entries(response.content[selectedContentType[code]].examples!).map(([key, example]) => ({ key, title: example.summary || key }))"
-            :label="t('selectExample')"
           />
           <prism
             v-if="response.content[selectedContentType[code]]?.examples && selectedExample[code][selectedContentType[code]]"
@@ -110,9 +110,9 @@
           :key="name"
         >
           <v-chip
+            :text="name"
             density="compact"
             label
-            :text="name"
           />
           {{ header.description }}
         </div>
@@ -126,6 +126,23 @@
     </v-tabs-window-item>
   </v-tabs-window>
 </template>
+
+<i18n lang="yaml">
+  en:
+    schema: Schema
+    examples: Examples
+    responseHeaders: Response headers
+    links: Links
+    unsupportedFuncionality: Unsupported functionality
+    selectExample: Select an example
+  fr:
+    schema: Schéma
+    examples: Exemples
+    responseHeaders: En-têtes de réponse
+    links: Liens
+    unsupportedFuncionality: Fonctionnalité non supportée
+    selectExample: Sélectionner un exemple
+</i18n>
 
 <script setup lang="ts">
 import type { Responses, MediaType } from '#api/types'
@@ -221,23 +238,6 @@ const getCodeColors = (status: string) => {
 }
 
 </script>
-
-<i18n lang="yaml">
-  en:
-    schema: Schema
-    examples: Examples
-    responseHeaders: Response headers
-    links: Links
-    unsupportedFuncionality: Unsupported functionality
-    selectExample: Select an example
-  fr:
-    schema: Schéma
-    examples: Exemples
-    responseHeaders: En-têtes de réponse
-    links: Liens
-    unsupportedFuncionality: Fonctionnalité non supportée
-    selectExample: Sélectionner un exemple
-</i18n>
 
 <style scoped>
 </style>

@@ -6,9 +6,9 @@
         {{ info.title }}
         <v-chip
           v-if="info.version"
-          density="compact"
           :prepend-icon="mdiLabel"
           :text="info.version"
+          density="compact"
         />
       </h1>
 
@@ -100,8 +100,8 @@
           >
             <template #prepend>
               <v-icon
-                color="primary"
                 :icon="mdiHome"
+                color="primary"
               />
             </template>
             {{ info.contact.name || info.contact.url }}
@@ -113,8 +113,8 @@
           >
             <template #prepend>
               <v-icon
-                color="primary"
                 :icon="mdiHome"
+                color="primary"
               />
             </template>
             {{ info.contact.name }}
@@ -128,8 +128,8 @@
           >
             <template #prepend>
               <v-icon
-                color="primary"
                 :icon="mdiEmail"
+                color="primary"
               />
             </template>
             {{ info.contact.email }}
@@ -144,8 +144,8 @@
           >
             <template #prepend>
               <v-icon
-                color="primary"
                 :icon="mdiSecurity"
+                color="primary"
               />
             </template>
             {{ info.license.name || info.license.url }}
@@ -156,8 +156,8 @@
           >
             <template #prepend>
               <v-icon
-                color="primary"
                 :icon="mdiSecurity"
+                color="primary"
               />
             </template>
             {{ info.license.name }}
@@ -172,8 +172,8 @@
           >
             <template #prepend>
               <v-icon
-                color="primary"
                 :icon="mdiBookOpenVariant"
+                color="primary"
               />
             </template>
             {{ externalDocs?.description || t('externalDoc') }}
@@ -188,8 +188,8 @@
           >
             <template #prepend>
               <v-icon
-                color="primary"
                 :icon="mdiGavel"
+                color="primary"
               />
             </template>
             {{ t('termsOfService') }}
@@ -199,6 +199,19 @@
     </v-col>
   </v-row>
 </template>
+
+<i18n lang="yaml">
+  en:
+    externalDoc: "External Documentation"
+    schemas: "Schemas"
+    servers: "Servers"
+    termsOfService: "Terms of Service"
+  fr:
+    externalDoc: "Documentation Externe"
+    schemas: "Schémas"
+    servers: "Serveurs"
+    termsOfService: "Conditions d'utilisation"
+</i18n>
 
 <script setup lang="ts">
 import type { OpenAPISpecs, Components } from '#api/types'
@@ -220,19 +233,6 @@ const { t } = useI18n()
 const schemaPanel = ref<number | null>(null)
 
 </script>
-
-<i18n lang="yaml">
-  en:
-    externalDoc: "External Documentation"
-    schemas: "Schemas"
-    servers: "Servers"
-    termsOfService: "Terms of Service"
-  fr:
-    externalDoc: "Documentation Externe"
-    schemas: "Schémas"
-    servers: "Serveurs"
-    termsOfService: "Conditions d'utilisation"
-</i18n>
 
 <style>
 .operation-description li {

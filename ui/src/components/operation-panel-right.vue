@@ -19,11 +19,11 @@
         <template #activator="{ props }">
           <v-btn
             v-bind="props"
-            class="my-4"
-            color="primary"
             :prepend-icon="mdiPlay"
             :loading="loading"
             :disabled="loading || !isValid"
+            class="my-4"
+            color="primary"
           >
             {{ t('execute') }}
           </v-btn>
@@ -34,10 +34,10 @@
         >
           <v-card-text>
             <v-alert
-              type="warning"
-              variant="outlined"
               :title="t('sensitiveOperation')"
               :text="t('deleteConfirmation')"
+              type="warning"
+              variant="outlined"
             />
           </v-card-text>
           <v-card-actions>
@@ -60,11 +60,11 @@
       </v-menu>
       <v-btn
         v-else
-        class="my-4"
-        color="primary"
         :prepend-icon="mdiPlay"
         :loading="loading"
         :disabled="loading || !isValid"
+        class="my-4"
+        color="primary"
         @click="emit('executeRequest')"
       >
         {{ t('execute') }}
@@ -144,6 +144,39 @@
   </v-tabs-window>
 </template>
 
+<i18n lang="yaml">
+  en:
+    cancel: "Cancel"
+    deleteConfirmation: "Are you sure you want to perform this delete request ?"
+    execute: "Execute"
+    noDocsResponses: "No response documentation."
+    parsingFailed: "Unable to parse response."
+    requestUrl: "Request URL"
+    responseBody: "Response Body"
+    responseHeaders: "Response Headers"
+    responseImageAlt: "Response image"
+    responses: Responses
+    serverResponse: "Try it out"
+    sensitiveOperation: "Sensitive operation"
+    status: "Status"
+    unknownStatus: "Unknown status"
+  fr:
+    cancel: "Annuler"
+    deleteConfirmation: "Êtes-vous sûr de vouloir effectuer cette requête de suppression ?"
+    execute: "Exécuter"
+    noDocsResponses: "Aucune documentation de réponse."
+    parsingFailed: "Impossible de parser la réponse."
+    requestUrl: "URL de la requête"
+    responseBody: "Corps de la réponse"
+    responseHeaders: "En-têtes de la réponse"
+    responseImageAlt: "Image de la réponse"
+    responses: Réponses
+    serverResponse: "Essayer"
+    sensitiveOperation: "Opération sensible"
+    status: "Statut"
+    unknownStatus: "Statut inconnu"
+</i18n>
+
 <script setup lang="ts">
 import type { Operation } from '#api/types'
 import * as YAML from 'js-yaml'
@@ -199,39 +232,6 @@ const getDefaultStatusText = (statusCode: number | string): string => {
 }
 
 </script>
-
-<i18n lang="yaml">
-  en:
-    cancel: "Cancel"
-    deleteConfirmation: "Are you sure you want to perform this delete request ?"
-    execute: "Execute"
-    noDocsResponses: "No response documentation."
-    parsingFailed: "Unable to parse response."
-    requestUrl: "Request URL"
-    responseBody: "Response Body"
-    responseHeaders: "Response Headers"
-    responseImageAlt: "Response image"
-    responses: Responses
-    serverResponse: "Try it out"
-    sensitiveOperation: "Sensitive operation"
-    status: "Status"
-    unknownStatus: "Unknown status"
-  fr:
-    cancel: "Annuler"
-    deleteConfirmation: "Êtes-vous sûr de vouloir effectuer cette requête de suppression ?"
-    execute: "Exécuter"
-    noDocsResponses: "Aucune documentation de réponse."
-    parsingFailed: "Impossible de parser la réponse."
-    requestUrl: "URL de la requête"
-    responseBody: "Corps de la réponse"
-    responseHeaders: "En-têtes de la réponse"
-    responseImageAlt: "Image de la réponse"
-    responses: Réponses
-    serverResponse: "Essayer"
-    sensitiveOperation: "Opération sensible"
-    status: "Statut"
-    unknownStatus: "Statut inconnu"
-</i18n>
 
 <style scoped>
 </style>

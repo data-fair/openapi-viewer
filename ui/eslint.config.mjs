@@ -19,6 +19,8 @@ export default [
   {
     rules: {
       'vue/multi-word-component-names': 'off',
+      'vue/block-order': ['error', { order: ['template', 'i18n', 'script', 'style'] }],
+      'vue/attributes-order': ['error', { order: ['DEFINITION', 'LIST_RENDERING', 'CONDITIONALS', 'RENDER_MODIFIERS', 'GLOBAL', ['UNIQUE', 'SLOT'], 'TWO_WAY_BINDING', 'OTHER_DIRECTIVES', 'ATTR_DYNAMIC', 'ATTR_STATIC', 'ATTR_SHORTHAND_BOOL', 'EVENTS', 'CONTENT'] }],
       'no-undef': 'off' // typescript takes care of this with autoImport support
     }
   },

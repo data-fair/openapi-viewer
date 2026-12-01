@@ -8,11 +8,11 @@
       <v-spacer />
       <v-btn-toggle
         v-model="urlType"
-        mandatory
         density="compact"
         variant="outlined"
-        divided
         class="mr-2"
+        mandatory
+        divided
       >
         <v-btn
           value="petstore"
@@ -33,11 +33,11 @@
       id="dev-embed"
       :key="urlType"
       :src="src"
+      :adapter.prop="stateChangeAdapter"
       class="fill-height"
       resize="no"
       sync-params
       emit-iframe-messages
-      :adapter.prop="stateChangeAdapter"
       @notif="onNotif"
     />
   </div>

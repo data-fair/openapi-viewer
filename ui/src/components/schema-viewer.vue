@@ -5,20 +5,20 @@
     density="compact"
     variant="outlined"
     rounded="pill"
-    mandatory
     style="height: 25px"
+    mandatory
   >
     <v-btn
+      :prepend-icon="mdiCodeJson"
       value="json"
       size="small"
-      :prepend-icon="mdiCodeJson"
     >
       JSON
     </v-btn>
     <v-btn
+      :prepend-icon="mdiFileTree"
       value="yaml"
       size="small"
-      :prepend-icon="mdiFileTree"
     >
       YAML
     </v-btn>

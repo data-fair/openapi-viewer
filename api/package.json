@@ -7,7 +7,7 @@
     "#config": "./src/config.ts"
   },
   "dependencies": {
-    "@data-fair/lib-express": "^2.1.0",
+    "@data-fair/lib-express": "^2.2.0",
     "@data-fair/lib-node": "^3.0.0",
     "config": "^5.0.1",
     "express": "^5.0.1",

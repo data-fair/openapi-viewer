@@ -45,7 +45,6 @@
           :items="Object.keys(response.content)"
           :readonly="Object.keys(response.content).length === 1"
           density="compact"
-          hide-details="auto"
           label="Content-Type"
           variant="outlined"
         />
@@ -77,7 +76,6 @@
             :items="Object.entries(response.content[selectedContentType[code]].examples!).map(([key, example]) => ({ key, title: example.summary || key }))"
             :label="t('selectExample')"
             density="compact"
-            hide-details="auto"
             item-title="title"
             item-value="key"
           />

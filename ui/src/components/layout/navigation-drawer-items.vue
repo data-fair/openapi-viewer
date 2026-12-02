@@ -14,12 +14,12 @@
     </v-list-item-title>
     <template #append>
       <v-chip
-        density="compact"
-        variant="text"
-        size="small"
         :color="colorMethods[item.method]"
         :disabled="item.deprecated"
         :text="item.method.toUpperCase()"
+        density="compact"
+        variant="text"
+        size="small"
       />
     </template>
     <v-tooltip

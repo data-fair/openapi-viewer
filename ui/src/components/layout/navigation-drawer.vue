@@ -25,8 +25,8 @@
 
       <!-- Paths without tags -->
       <navigation-drawer-items
-        tag="default"
         :formatted-operations="formattedOperations"
+        tag="default"
       />
 
       <!-- All tags -->
@@ -45,30 +45,30 @@
               <!-- External docs -->
               <v-tooltip
                 v-if="tagsMap[tag]?.externalDocs"
-                location="top"
                 :text="tagsMap[tag].externalDocs?.description"
+                location="top"
               >
                 <template #activator="{ props }">
                   <v-btn
                     v-bind="props"
+                    :href="tagsMap[tag].externalDocs?.url"
+                    :icon="mdiBookOpenVariant"
                     color="primary"
                     density="comfortable"
                     size="small"
                     variant="tonal"
                     target="_blank"
                     rel="noopener noreferrer"
-                    :href="tagsMap[tag].externalDocs?.url"
-                    :icon="mdiBookOpenVariant"
                   />
                 </template>
               </v-tooltip>
               {{ tag }}
               <v-tooltip
                 v-if="tagsMap[tag]?.description"
+                :text="tagsMap[tag].description"
                 activator="parent"
                 close-delay="250"
                 open-delay="500"
-                :text="tagsMap[tag].description"
               />
             </v-list-item-title>
           </v-list-item>
@@ -81,6 +81,13 @@
     </v-list>
   </v-navigation-drawer>
 </template>
+
+<i18n lang="yaml">
+  en:
+    overview: "Overview"
+  fr:
+    overview: "Vue d'ensemble"
+</i18n>
 
 <script setup lang="ts">
 import type { OpenAPISpecs, Operation, Tag } from '#api/types'
@@ -138,13 +145,6 @@ const tagsMap = computed(() => {
 })
 
 </script>
-
-<i18n lang="yaml">
-  en:
-    overview: "Overview"
-  fr:
-    overview: "Vue d'ensemble"
-</i18n>
 
 <style scoped>
 </style>

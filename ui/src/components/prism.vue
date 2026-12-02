@@ -12,13 +12,13 @@
       <template #activator="{ props }">
         <v-fab
           v-bind="props"
+          :icon="mdiContentCopy"
           class="mt-2 mr-6"
           color="primary"
           density="default"
           location="top right"
           size="x-small"
           absolute
-          :icon="mdiContentCopy"
           @click="copyToClipboard"
         />
       </template>
@@ -48,6 +48,17 @@
   >{{ code }}</code>
   <!-- eslint-enable vue/no-v-html -->
 </template>
+
+<i18n lang="yaml">
+  en:
+    copy: "Copy"
+    copied: "Copied to clipboard"
+    copyFailed: "Failed to copy"
+  fr:
+    copy: "Copier"
+    copied: "Copié dans le presse-papier"
+    copyFailed: "Échec de la copie"
+</i18n>
 
 <script setup lang="ts">
 import Prism from 'prismjs'
@@ -98,17 +109,6 @@ async function copyToClipboard () {
 }
 
 </script>
-
-<i18n lang="yaml">
-  en:
-    copy: "Copy"
-    copied: "Copied to clipboard"
-    copyFailed: "Failed to copy"
-  fr:
-    copy: "Copier"
-    copied: "Copié dans le presse-papier"
-    copyFailed: "Échec de la copie"
-</i18n>
 
 <style scoped>
 </style>

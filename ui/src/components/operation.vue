@@ -4,16 +4,16 @@
     {{ operation.summary }}
     <v-chip
       v-if="operation.deprecated"
-      density="compact"
-      color="warning"
       :prepend-icon="mdiAlertCircle"
       :text="t('deprecated')"
+      density="compact"
+      color="warning"
     />
   </h2>
   <div class="d-flex align-center">
     <span
-      class="font-weight-bold"
       :style="{ color: colorMethods[method] }"
+      class="font-weight-bold"
     >
       {{ method.toUpperCase() }}
     </span>
@@ -33,13 +33,13 @@
   >
     {{ t('externalDoc') }} :
     <v-chip
+      :href="operation.externalDocs.url"
+      :prepend-icon="mdiBookOpenVariant"
+      :text="operation.externalDocs.description"
       color="primary"
       density="compact"
       rel="noopener noreferrer"
       target="_blank"
-      :href="operation.externalDocs.url"
-      :prepend-icon="mdiBookOpenVariant"
-      :text="operation.externalDocs.description"
     />
   </div>
 
@@ -52,9 +52,9 @@
     <v-chip
       v-for="tag in operation.tags"
       :key="tag"
+      :text="tag"
       density="compact"
       class="mr-2"
-      :text="tag"
     />
   </div>
 
@@ -122,15 +122,15 @@
                       <v-select
                         v-if="examples.length > 1 || examples[0].summary"
                         v-model="exampleSelected"
+                        :label="t('examples')"
+                        :items="examples"
+                        :readonly="examples.length === 1"
                         class="mt-2"
                         density="compact"
                         hide-details="auto"
                         variant="outlined"
                         item-title="summary"
                         item-value="key"
-                        :label="t('examples')"
-                        :items="examples"
-                        :readonly="examples.length === 1"
                       />
                       <prism
                         :key="exampleSelected"
@@ -174,6 +174,23 @@
     </v-col>
   </v-row>
 </template>
+
+<i18n lang="yaml">
+  en:
+    deprecated: "Deprecated"
+    externalDoc: "External documentation"
+    examples: "Examples"
+    parameters: "Parameters"
+    schema: "Schema"
+    tags: "Tags"
+  fr:
+    deprecated: "Déprécié"
+    externalDoc: "Documentation externe"
+    examples: "Exemples"
+    parameters: "Paramètres"
+    schema: "Schéma"
+    tags: "Tags"
+</i18n>
 
 <script setup lang="ts">
 import type { GenericEndpointQuery, Operation } from '#api/types'
@@ -375,23 +392,6 @@ if ($uiConfig.useSimpleDirectory) {
 }
 
 </script>
-
-<i18n lang="yaml">
-  en:
-    deprecated: "Deprecated"
-    externalDoc: "External documentation"
-    examples: "Examples"
-    parameters: "Parameters"
-    schema: "Schema"
-    tags: "Tags"
-  fr:
-    deprecated: "Déprécié"
-    externalDoc: "Documentation externe"
-    examples: "Exemples"
-    parameters: "Paramètres"
-    schema: "Schéma"
-    tags: "Tags"
-</i18n>
 
 <style scoped>
 </style>

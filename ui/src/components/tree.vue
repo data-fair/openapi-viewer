@@ -1,8 +1,8 @@
 <template>
   <v-treeview
+    :items="treeItems"
     density="compact"
     style="background-color:transparent"
-    :items="treeItems"
     open-on-click
   >
     <template #title="{ item }">
@@ -11,30 +11,45 @@
         <span class="text-body-small text-primary">{{ item.itemType }}</span>
         <v-icon
           v-if="item.itemRequired"
+          :icon="mdiAsterisk"
           color="error"
           size="x-small"
-          :icon="mdiAsterisk"
         />
         <v-chip
           v-if="item.itemFormat"
+          :text="item.itemFormat"
           class="ml-2 text-body-small"
           density="compact"
           size="small"
           label
-          :text="item.itemFormat"
         />
         <v-chip
           v-if="item.itemDeprecated"
+          :text="t('deprecated')"
+          :prepend-icon="mdiAlertCircle"
           class="ml-2 text-body-small text-warning"
           density="compact"
           size="small"
-          :text="t('deprecated')"
-          :prepend-icon="mdiAlertCircle"
         />
       </p>
     </template>
   </v-treeview>
 </template>
+
+<i18n lang="yaml">
+  en:
+    deprecated: "Deprecated"
+    enum: "Enum"
+    oneOf: "One of"
+    allOf: "All of"
+    items: "Items"
+  fr:
+    deprecated: "Déprécié"
+    enum: "Énumération"
+    oneOf: "Un parmi"
+    allOf: "Tous"
+    items: "Éléments"
+</i18n>
 
 <script setup lang="ts">
 
@@ -112,21 +127,6 @@ const treeItems = computed(() => {
 })
 
 </script>
-
-<i18n lang="yaml">
-  en:
-    deprecated: "Deprecated"
-    enum: "Enum"
-    oneOf: "One of"
-    allOf: "All of"
-    items: "Items"
-  fr:
-    deprecated: "Déprécié"
-    enum: "Énumération"
-    oneOf: "Un parmi"
-    allOf: "Tous"
-    items: "Éléments"
-</i18n>
 
 <style scoped>
 </style>

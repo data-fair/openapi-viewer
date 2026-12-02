@@ -9,17 +9,17 @@
   >
     <v-alert
       v-if="errorMessage"
-      type="error"
-      variant="outlined"
       :text="errorMessage"
       :title="t('error')"
+      type="error"
+      variant="outlined"
     />
     <v-alert
       v-else-if="urlFetch.error.value"
-      type="error"
-      variant="outlined"
       :text="urlFetch.error.value.message"
       :title="t('errors.cannotRetrieveData')"
+      type="error"
+      variant="outlined"
     />
 
     <!-- Loading: documentation is being fetched / dereferenced -->
@@ -49,13 +49,34 @@
       />
       <v-alert
         v-else
-        type="warning"
         :text="t('errors.hashNotMatch')"
+        type="warning"
         variant="outlined"
       />
     </template>
   </v-container>
 </template>
+
+<i18n lang="yaml">
+  en:
+    error: "Error"
+    errors:
+      missingUrl: "Missing URL parameter."
+      cannotRetrieveData: "Cannot retrieve data for this URL."
+      hashNotMatch: "The selected operation does not match any operationId or path in the OpenAPI specs."
+      openAPISpecsNotValid: "The provided OpenAPI documentation is not valid, there may be a circular reference."
+      invalidUrlType: "Invalid URL type."
+      missingParams: "Missing parameters: {params}"
+  fr:
+    error: "Erreur"
+    errors:
+      missingUrl: "Paramètre URL manquant."
+      cannotRetrieveData: "Impossible de récupérer les données pour cette URL."
+      hashNotMatch: "L'opération sélectionnée ne correspond à aucun operationId ou path dans les spécifications OpenAPI."
+      openAPISpecsNotValid: "La documentation OpenAPI fournie n'est pas valide, il y a peut-être une référence circulaire."
+      invalidUrlType: "Type d'URL invalide."
+      missingParams: "Paramètres manquants : {params}"
+</i18n>
 
 <script setup lang="ts">
 import type { OpenAPISpecs, Operation } from '#api/types'
@@ -185,27 +206,6 @@ watch([() => target.value.url, () => target.value.error], ([newUrl, error]) => {
 }, { immediate: true })
 
 </script>
-
-<i18n lang="yaml">
-  en:
-    error: "Error"
-    errors:
-      missingUrl: "Missing URL parameter."
-      cannotRetrieveData: "Cannot retrieve data for this URL."
-      hashNotMatch: "The selected operation does not match any operationId or path in the OpenAPI specs."
-      openAPISpecsNotValid: "The provided OpenAPI documentation is not valid, there may be a circular reference."
-      invalidUrlType: "Invalid URL type."
-      missingParams: "Missing parameters: {params}"
-  fr:
-    error: "Erreur"
-    errors:
-      missingUrl: "Paramètre URL manquant."
-      cannotRetrieveData: "Impossible de récupérer les données pour cette URL."
-      hashNotMatch: "L'opération sélectionnée ne correspond à aucun operationId ou path dans les spécifications OpenAPI."
-      openAPISpecsNotValid: "La documentation OpenAPI fournie n'est pas valide, il y a peut-être une référence circulaire."
-      invalidUrlType: "Type d'URL invalide."
-      missingParams: "Paramètres manquants : {params}"
-</i18n>
 
 <style scoped>
 </style>

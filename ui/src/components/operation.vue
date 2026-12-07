@@ -127,7 +127,6 @@
                         :readonly="examples.length === 1"
                         class="mt-2"
                         density="compact"
-                        hide-details="auto"
                         variant="outlined"
                         item-title="summary"
                         item-value="key"

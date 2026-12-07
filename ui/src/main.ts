@@ -3,7 +3,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import { routes } from 'vue-router/auto-routes'
 import { createVuetify } from 'vuetify'
 import { aliases, mdi } from 'vuetify/iconsets/mdi-svg'
-import { vuetifySessionOptions } from '@data-fair/lib-vuetify'
+import { vuetifyDefaults, vuetifySessionOptions } from '@data-fair/lib-vuetify'
 import '@data-fair/lib-vuetify/style/global.scss'
 import { createReactiveSearchParams } from '@data-fair/lib-vue/reactive-search-params.js'
 import { createLocaleDayjs } from '@data-fair/lib-vue/locale-dayjs.js'
@@ -20,7 +20,7 @@ import DOMPurify from 'dompurify'
   const reactiveSearchParams = createReactiveSearchParams(router)
   const uiNotif = createUiNotif()
   const vuetifyOptions = {
-    defaults: {},
+    defaults: vuetifyDefaults('en'),
     icons: { defaultSet: 'mdi', aliases, sets: { mdi } }
   }
 

@@ -20,9 +20,7 @@ Default ports (6200-6205) are in `dev/default.env`, copied to `.env` the first t
 never overwritten. Production names override the development config: `PORT`, `PRIVATE_DIRECTORY_URL`,
 `USE_SIMPLE_DIRECTORY`, `ALLOWED_URLS`, `DEFAULT_URL`.
 
-- Read the logs before restarting: nodemon (api) and vite (ui) already reload on file changes.
-- Do not start, stop or restart the dev processes or containers of the user: ask.
-- Never `npm ci` / `npm install` while the env runs (the watchers restart on half-installed modules).
+- nodemon (api) and vite (ui) reload on file changes.
 - The tests (`npm test`, Playwright): `unit` needs no dev env, `e2e` runs against the ui through nginx. The viewer
   stores nothing and the tests do not log in: no test API, no test sub-space. `npm run quality` (the pre-push
   hook) runs them all, so it needs the dev env.

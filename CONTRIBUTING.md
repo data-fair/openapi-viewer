@@ -69,11 +69,11 @@ docker build --progress=plain --target=main -t data-fair/openapi-viewer:dev .
 Tests use [Playwright](https://playwright.dev/). Three projects are defined in
 `playwright.config.ts` :
 
-- **unit** (`tests/*.unit.spec.ts`) — pure functions (e.g. query params
+- **unit** (`tests/**/*.unit.spec.ts`) — pure functions (e.g. query params
   serialization), no browser, no running stack. Run in CI.
-- **e2e** (`tests/*.e2e.spec.ts`) — behavioural checks against the running app
+- **e2e** (`tests/**/*.e2e.spec.ts`) — behavioural checks against the running app
   (`npm run dev`). Run in CI, on the same dev environment.
-- **snapshot** (`tests/*.snap.spec.ts`) — visual screenshots. **Local only**:
+- **snapshot** (`tests/**/*.snap.spec.ts`) — visual screenshots. **Local only**:
   spec files and baseline images are gitignored and never committed.
 
 ```sh

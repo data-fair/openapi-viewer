@@ -7,8 +7,7 @@ export default defineConfig({
   fullyParallel: false,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
-  // the html report never opens on its own (npx playwright show-report)
-  reporter: process.env.CI ? 'dot' : [['dot'], ['html', { open: 'never' }]],
+  reporter: [['dot'], ['json', { outputFile: 'dev/logs/test-timings.json' }]],
   timeout: 30_000,
   expect: { timeout: 10_000 },
   use: {

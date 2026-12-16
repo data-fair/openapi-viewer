@@ -15,6 +15,7 @@ playwright-report/
 # agent working files
 docs/superpowers/
 .superpowers/
+.playwright-cli/
 .playwright-mcp/
 
 # openapi-viewer

@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { serializeQueryParams } from '../ui/src/utils/serialize.ts'
+import { serializeQueryParams } from '../../../ui/src/utils/serialize.ts'
 
 const qp = (name: string, extra: Record<string, any> = {}) =>
   ([{ name, in: 'query', ...extra }] as any)

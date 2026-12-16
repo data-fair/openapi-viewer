@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { getVJSFSchema, initTransformer } from '../ui/src/utils/transform.ts'
+import { getVJSFSchema, initTransformer } from '../../../ui/src/utils/transform.ts'
 
 const specs = (security: any[], operationSecurity?: any[]) => ({
   openapi: '3.1.0',

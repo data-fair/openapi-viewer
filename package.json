@@ -25,7 +25,7 @@
   "author": "",
   "license": "MIT",
   "engines": {
-    "node": ">=24.22.1"
+    "node": ">=24.24.0"
   },
   "repository": {
     "type": "git",

@@ -8,7 +8,7 @@
   },
   "dependencies": {
     "@data-fair/lib-express": "^2.2.0",
-    "@data-fair/lib-node": "^3.0.0",
+    "@data-fair/lib-node": "^4.0.0",
     "config": "^5.0.1",
     "express": "^5.0.1",
     "http-terminator": "^3.2.0",
